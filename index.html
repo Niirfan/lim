@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สื่อการเรียนรู้วิทยาการคำนวณ ม.3 | TSU</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #132a3a;
+      --teal: #007a78;
+      --mint: #dff5ed;
+      --paper: #f7f5ee;
+      --orange: #f2633d;
+      --gold: #ffc857;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .heading-font { font-family: "Fraunces", serif; }
+
+    .grid-pattern {
+      background-image:
+        linear-gradient(rgba(19, 42, 58, .055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(19, 42, 58, .055) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+    }
+
+    .sidebar {
+      width: 280px;
+      transition: transform .28s ease;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      border-radius: 14px;
+      color: #c8dcda;
+      font-size: .95rem;
+      font-weight: 600;
+      padding: .78rem .9rem;
+      text-align: left;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+      width: 100%;
+    }
+
+    .nav-item:hover,
+    .nav-item:focus-visible {
+      background: rgba(255,255,255,.10);
+      color: white;
+    }
+
+    .nav-item.active {
+      background: var(--gold);
+      color: var(--ink);
+      box-shadow: 0 8px 18px rgba(0,0,0,.13);
+    }
+
+    .page-view {
+      display: none;
+      animation: pageIn .42s ease both;
+    }
+
+    .page-view.active { display: block; }
+
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hover-card {
+      transition: transform .24s ease, box-shadow .24s ease;
+    }
+
+    .hover-card:hover {
+      box-shadow: 0 18px 35px rgba(19, 42, 58, .13);
+      transform: translateY(-5px);
+    }
+
+    .answer-btn {
+      border: 2px solid #d4e5e3;
+      color: #34515c;
+      transition: all .2s ease;
+    }
+
+    .answer-btn:hover:not(:disabled),
+    .answer-btn:focus-visible:not(:disabled) {
+      background: #ecfbf7;
+      border-color: var(--teal);
+      transform: translateX(4px);
+    }
+
+    .answer-btn.correct {
+      background: #def7e9;
+      border-color: #138a5b;
+      color: #0d623f;
+    }
+
+    .answer-btn.incorrect {
+      background: #ffe7e2;
+      border-color: #d8473f;
+      color: #9d2924;
+    }
+
+    .question-panel { display: none; }
+    .question-panel.active { display: block; animation: pageIn .3s ease both; }
+
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .sidebar-backdrop { display: none; }
+    .sidebar-backdrop.open { display: block; }
+
+    /* ===== Mobile (≤ 900px): Sidebar drawer ===== */
+    @media (max-width: 900px) {
+      .sidebar {
+        box-shadow: 14px 0 35px rgba(19,42,58,.2);
+        position: fixed;
+        transform: translateX(-105%);
+        z-index: 50;
+        height: 100vh;
+        height: 100dvh;
+        top: 0;
+        left: 0;
+      }
+
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop { display: none; }
+      .sidebar-backdrop.open { display: block; }
+      .main-area { margin-left: 0 !important; }
+    }
+
+    /* ===== Phone (≤ 480px): Compact layout ===== */
+    @media (max-width: 480px) {
+      /* Smaller hero rounded corners & padding */
+      .canva-banner.grid-pattern {
+        border-radius: 1.2rem !important;
+        padding: 1.25rem !important;
+      }
+
+      /* Concept cards: 1 column on phone */
+      .grid-cols-2 {
+        grid-template-columns: 1fr !important;
+      }
+
+      /* Reduce font sizes for headings (override inline styles) */
+      .heading-font {
+        font-size: 1.15rem !important;
+      }
+
+      .canva-text[style*="font-size: 24px"] {
+        font-size: 1.15rem !important;
+      }
+
+      .canva-text[style*="font-size: 19px"] {
+        font-size: 1rem !important;
+      }
+
+      .canva-text[style*="font-size: 18px"] {
+        font-size: 0.95rem !important;
+      }
+
+      .canva-text[style*="font-size: 17px"] {
+        font-size: 0.9rem !important;
+      }
+
+      /* Smaller padding on main area */
+      main.w-full {
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+        padding-top: 1rem !important;
+        padding-bottom: 1rem !important;
+      }
+
+      /* Reduce card padding */
+      .hover-card.canva-card,
+      .canva-card {
+        padding: 1rem !important;
+      }
+
+      /* Smaller image heights */
+      .h-64 { height: 10rem !important; }
+      .h-56 { height: 10rem !important; }
+      .h-48 { height: 9rem !important; }
+      .h-\[390px\] { height: 220px !important; }
+
+      /* Touch-friendly buttons */
+      .answer-btn {
+        padding: 0.875rem 1rem !important;
+        font-size: 0.875rem !important;
+        min-height: 48px;
+      }
+
+      .canva-button {
+        min-height: 44px;
+      }
+
+      /* Game panel */
+      .canva-panel {
+        padding: 1.25rem !important;
+        border-radius: 1.2rem !important;
+      }
+
+      /* Badge text */
+      .canva-tag {
+        font-size: 0.7rem !important;
+        padding: 0.3rem 0.7rem !important;
+      }
+
+      /* Guide step numbers */
+      .text-4xl {
+        font-size: 1.75rem !important;
+      }
+
+      /* Spatial section */
+      .canva-panel.grid {
+        padding: 1.25rem !important;
+        border-radius: 1.2rem !important;
+      }
+
+      /* Footer */
+      .canva-footer {
+        padding: 1rem !important;
+      }
+
+      .canva-footer .canva-text {
+        font-size: 0.7rem !important;
+      }
+
+      /* Topbar */
+      header.sticky {
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+      }
+
+      #page-heading {
+        font-size: 1rem !important;
+      }
+
+      /* Disable hover lift on touch devices */
+      .hover-card:hover {
+        transform: none;
+        box-shadow: none;
+      }
+    }
+
+    /* ===== Tablet (481px – 900px): Medium layout ===== */
+    @media (min-width: 481px) and (max-width: 900px) {
+      .canva-banner.grid-pattern {
+        border-radius: 1.5rem !important;
+        padding: 1.75rem !important;
+      }
+
+      .canva-text[style*="font-size: 24px"] {
+        font-size: 1.35rem !important;
+      }
+
+      /* Lesson cards: 2 columns on tablet */
+      .mt-8.grid.gap-6 {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+
+      /* Guide cards: 2 columns + last centered */
+      .mt-9.grid.gap-5 {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+
+      .mt-9.grid.gap-5 > article:last-child {
+        grid-column: 1 / -1;
+        max-width: 50%;
+        justify-self: center;
+      }
+
+      /* Goal cards: stack nicely */
+      .grid.gap-4 {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    /* ===== Notebook (901px – 1200px): Comfortable ===== */
+    @media (min-width: 901px) and (max-width: 1200px) {
+      .sidebar {
+        width: 250px;
+      }
+    }
+
+    /* ===== Touch devices: Disable hover animations ===== */
+    @media (hover: none) {
+      .hover-card:hover {
+        transform: none;
+        box-shadow: none;
+      }
+
+      .answer-btn:hover:not(:disabled) {
+        transform: none;
+      }
+    }
+
+    /* ===== Safe area for notched phones ===== */
+    @supports (padding: env(safe-area-inset-bottom)) {
+      .canva-footer {
+        padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)) !important;
+      }
+
+      .sidebar {
+        padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+      }
+    }
+  </style>
+
+ </head>
+ <body data-template-id="__page-root" class="w-full" style="background: rgb(247, 245, 238);">
+  <div class="app-shell flex w-full">
+   <aside id="sidebar" class="sidebar flex shrink-0 flex-col bg-[#132a3a] px-4 py-5 text-white md:sticky md:top-0 md:h-screen">
+    <header class="mb-8 flex items-center justify-between px-2">
+     <div class="flex items-center gap-3"><span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#007a78] text-white"> <i data-lucide="cpu" width="23" height="23"></i> </span>
+      <div>
+       <p data-template-id="site-brand" class="canva-text text-sm font-bold tracking-wide" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">TSU COMPUTING LAB</p>
+       <p data-template-id="site-subtitle" class="canva-text mt-0.5 text-xs" style="color: rgb(169, 198, 193); font-weight: 400; font-style: normal; font-size: 16px;">วิทยาการคำนวณ ม.3</p>
+      </div>
+     </div><button id="close-sidebar" type="button" class="rounded-lg p-2 text-white md:hidden" aria-label="ปิดเมนู"> <i data-lucide="x" width="20" height="20"></i> </button>
+    </header>
+    <nav aria-label="เมนูบทเรียน" class="flex-1">
+     <p data-template-id="nav-label" class="canva-text mb-3 px-3 text-xs font-bold uppercase tracking-[.16em]" style="color: rgb(137, 170, 165); font-weight: 700; font-style: normal; font-size: 16px;">พื้นที่การเรียนรู้</p>
+     <div class="space-y-1"><button type="button" class="nav-item active" data-page="overview"><i data-lucide="layout-dashboard" width="18" height="18"></i><span>ภาพรวม</span></button> <button type="button" class="nav-item" data-page="lessons"><i data-lucide="book-open" width="18" height="18"></i><span>บทเรียน</span></button> <button type="button" class="nav-item" data-page="concepts"><i data-lucide="brain-circuit" width="18" height="18"></i><span>แนวคิดสำคัญ</span></button> <button type="button" class="nav-item" data-page="game"><i data-lucide="gamepad-2" width="18" height="18"></i><span>เกมทบทวน</span></button> <button type="button" class="nav-item" data-page="guide"><i data-lucide="map" width="18" height="18"></i><span>คู่มือใช้งาน</span></button> <button type="button" class="nav-item" data-page="spatial"><i data-lucide="box" width="18" height="18"></i><span>Spatial</span></button> <button type="button" class="nav-item" data-page="about"><i data-lucide="graduation-cap" width="18" height="18"></i><span>ผู้จัดทำ</span></button>
+     </div>
+    </nav>
+    <div data-template-id="sidebar-tip" class="canva-banner mt-6 rounded-2xl p-4" style="background: rgb(23, 70, 88);"><i data-lucide="lightbulb" width="19" height="19"></i>
+     <p data-template-id="sidebar-tip-text" class="canva-text mt-2 text-sm leading-6" style="color: rgb(215, 233, 230); font-weight: 400; font-style: normal; font-size: 16px;">เรียนรู้ทีละหน้า แล้วลองเล่นเกมเพื่อทบทวนความเข้าใจ</p>
+    </div>
+   </aside>
+   <div id="sidebar-backdrop" class="sidebar-backdrop fixed inset-0 z-40 bg-[#132a3a]/45"></div>
+   <div class="main-area min-w-0 flex-1 md:ml-0">
+    <header class="sticky top-0 z-30 flex items-center justify-between border-b border-[#d7e5e0] bg-[#f7f5ee]/95 px-5 py-4 backdrop-blur md:px-8"><button id="open-sidebar" type="button" class="rounded-xl bg-[#132a3a] p-2.5 text-white md:hidden" aria-label="เปิดเมนู"> <i data-lucide="menu" width="21" height="21"></i> </button>
+     <div>
+      <p data-template-id="topbar-kicker" class="canva-text text-xs font-bold uppercase tracking-[.15em]" style="color: rgb(0, 122, 120); font-weight: 700; font-style: normal; font-size: 16px;">TSU Learning Space</p>
+      <h1 id="page-heading" class="heading-font text-xl font-bold text-[#132a3a]">ภาพรวมการเรียนรู้</h1>
+     </div>
+     <div class="flex h-10 w-10 items-center justify-center rounded-full bg-[#dff5ed] text-[#007a78]"><i data-lucide="sparkles" width="19" height="19"></i>
+     </div>
+    </header>
+    <main class="w-full px-5 py-7 md:px-8 md:py-9">
+     <section id="overview" class="page-view active" aria-labelledby="overview-title">
+      <div data-template-id="overview-hero" class="canva-banner grid-pattern relative overflow-hidden rounded-[2rem] p-7 md:grid md:grid-cols-[1.15fr_.85fr] md:gap-8 md:p-10" style="background: rgb(247, 245, 238);">
+       <div class="relative z-10">
+        <p data-template-id="overview-badge" class="canva-tag mb-4 inline-flex rounded-full px-4 py-2 text-sm font-bold" style="background: rgb(223, 245, 237); color: rgb(0, 122, 120); font-weight: 700; font-style: normal; font-size: 16px;">มหาวิทยาลัยทักษิณ • ชั้นมัธยมศึกษาปีที่ 3</p>
+        <h2 id="overview-title" data-template-id="overview-title-text" class="canva-text heading-font max-w-xl font-bold leading-tight" style="color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 24px;">คิดเป็น สร้างได้ เข้าใจโลกดิจิทัล</h2>
+        <p data-template-id="overview-description" class="canva-text mt-5 max-w-xl leading-8" style="color: rgb(52, 81, 92); font-weight: 400; font-style: normal; font-size: 18px;">แหล่งเรียนรู้วิทยาการคำนวณที่ชวนให้ทดลอง คิดวิเคราะห์ และสร้างสรรค์เทคโนโลยีอย่างมีความรับผิดชอบ</p>
+        <div class="mt-7 flex flex-wrap gap-3"><button data-template-id="overview-start-button" class="canva-button rounded-full px-5 py-3 font-bold shadow-lg transition hover:-translate-y-0.5" type="button" data-go-page="lessons" style="background: rgb(0, 122, 120); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">เริ่มเรียนรู้</button> <button data-template-id="overview-game-button" class="canva-button rounded-full border-2 border-[#007a78] px-5 py-3 font-bold transition hover:bg-[#dff5ed]" type="button" data-go-page="game" style="background: rgb(247, 245, 238); color: rgb(0, 122, 120); font-weight: 700; font-style: normal; font-size: 16px;">เล่นเกมฝึกทักษะ</button>
+        </div>
+       </div>
+       <div class="relative mt-8 md:mt-0">
+        <div class="absolute -right-3 -top-3 h-24 w-24 rounded-full bg-[#ffc857]"></div><img data-template-id="hero-image" class="canva-image relative h-64 w-full rounded-[1.6rem] border-8 border-white object-cover shadow-xl md:h-full md:min-h-[290px]" src="https://images.pexels.com/photos/5539293/pexels-photo-5539293.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" alt="Group of high school students focused on learning in a computer lab setting.">
+       </div>
+      </div>
+      <section class="mt-8" aria-labelledby="goals-title">
+       <div class="mb-5 flex items-end justify-between gap-4">
+        <div>
+         <p data-template-id="goals-kicker" class="canva-text text-sm font-bold uppercase tracking-[.15em]" style="color: rgb(242, 99, 61); font-weight: 700; font-style: normal; font-size: 16px;">Learning goals</p>
+         <h2 id="goals-title" data-template-id="goals-title-text" class="canva-text heading-font mt-1 font-bold" style="color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 24px;">วัตถุประสงค์การเรียนรู้</h2>
+        </div><button class="text-sm font-bold text-[#007a78] underline underline-offset-4" type="button" data-go-page="concepts">ดูแนวคิดทั้งหมด</button>
+       </div>
+       <div class="grid gap-4 md:grid-cols-3">
+        <article data-template-id="goal-card-1" class="hover-card canva-card rounded-3xl p-6" style="background: rgb(255, 255, 255);">
+         <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#007a78] text-white">
+          <i data-lucide="brain-circuit" width="22" height="22"></i>
+         </div>
+         <h3 data-template-id="goal-title-1" class="canva-text mt-5 font-bold" style="color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 19px;">คิดเชิงคำนวณ</h3>
+         <p data-template-id="goal-text-1" class="canva-text mt-2 leading-7" style="color: rgb(73, 99, 107); font-weight: 400; font-style: normal; font-size: 16px;">วิเคราะห์ปัญหา แยกย่อยงาน และออกแบบขั้นตอนวิธีอย่างเป็นระบบ</p>
+        </article>
+        <article data-template-id="goal-card-2" class="hover-card canva-card rounded-3xl p-6" style="background: rgb(255, 255, 255);">
+         <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#f2633d] text-white">
+          <i data-lucide="code-2" width="22" height="22"></i>
+         </div>
+         <h3 data-template-id="goal-title-2" class="canva-text mt-5 font-bold" style="color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 19px;">สร้างสรรค์โค้ด</h3>
+         <p data-template-id="goal-text-2" class="canva-text mt-2 leading-7" style="color: rgb(73, 99, 107); font-weight: 400; font-style: normal; font-size: 16px;">ใช้แนวคิดการเขียนโปรแกรมเพื่อพัฒนาชิ้นงานหรือแก้ปัญหาในชีวิตจริง</p>
+        </article>
+        <article data-template-id="goal-card-3" class="hover-card canva-card rounded-3xl p-6" style="background: rgb(255, 255, 255);">
+         <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#ffc857] text-[#132a3a]">
+          <i data-lucide="shield-check" width="22" height="22"></i>
+         </div>
+         <h3 data-template-id="goal-title-3" class="canva-text mt-5 font-bold" style="color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 19px;">เป็นพลเมืองดิจิทัล</h3>
+         <p data-template-id="goal-text-3" class="canva-text mt-2 leading-7" style="color: rgb(73, 99, 107); font-weight: 400; font-style: normal; font-size: 16px;">ใช้เทคโนโลยีอย่างปลอดภัย มีจริยธรรม และรู้เท่าทันสื่อดิจิทัล</p>
+        </article>
+       </div>
+      </section>
+     </section>
+     <section id="lessons" class="page-view" aria-labelledby="lessons-title">
+      <p data-template-id="lessons-kicker" class="canva-text text-sm font-bold uppercase tracking-[.15em]" style="color: rgb(242, 99, 61); font-weight: 700; font-style: normal; font-size: 16px;">Explore the course</p>
+      <h2 id="lessons-title" data-template-id="lessons-title-text" class="canva-text heading-font mt-1 font-bold" style="color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 24px;">บทเรียนที่รอให้ค้นพบ</h2>
+      <p data-template-id="lessons-description" class="canva-text mt-3 max-w-2xl leading-7" style="color: rgb(73, 99, 107); font-weight: 400; font-style: normal; font-size: 16px;">เรียนรู้ผ่านเนื้อหากระชับ พร้อมตัวอย่างที่เชื่อมโยงกับชีวิตประจำวัน</p>
+      <div class="mt-8 grid gap-6 lg:grid-cols-3">
+       <article data-template-id="lesson-card-1" class="hover-card canva-card overflow-hidden rounded-3xl shadow-sm" style="background: rgb(255, 255, 255);"><img data-template-id="lesson-image-1" class="canva-image h-48 w-full object-cover" src="https://images.pexels.com/photos/6424588/pexels-photo-6424588.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Laptop displaying code in a dark setting, highlighting programming concepts and digital work.">
+        <div class="p-6"><span data-template-id="lesson-tag-1" class="canva-tag inline-block rounded-full px-3 py-1 text-xs font-bold" style="background: rgb(223, 245, 237); color: rgb(0, 122, 120); font-weight: 700; font-style: normal; font-size: 16px;">บทที่ 1</span>
+         <h3 data-template-id="lesson-title-1" class="canva-text mt-4 font-bold" style="color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 19px;">อัลกอริทึมและการแก้ปัญหา</h3>
+         <p data-template-id="lesson-text-1" class="canva-text mt-3 leading-7" style="color: rgb(73, 99, 107); font-weight: 400; font-style: normal; font-size: 16px;">ฝึกออกแบบลำดับขั้นตอน แผนผังงาน และรหัสเทียมเพื่อแก้ปัญหาอย่างมีเหตุผล</p>
+        </div>
+       </article>
+       <article data-template-id="lesson-card-2" class="hover-card canva-card overflow-hidden rounded-3xl shadow-sm" style="background: rgb(255, 255, 255);"><img data-template-id="lesson-image-2" class="canva-image h-48 w-full object-cover" src="https://images.pexels.com/photos/4578665/pexels-photo-4578665.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Close-up of JavaScript code on a laptop screen, showcasing programming in progress.">
+        <div class="p-6"><span data-template-id="lesson-tag-2" class="canva-tag inline-block rounded-full px-3 py-1 text-xs font-bold" style="background: rgb(255, 232, 225); color: rgb(201, 71, 46); font-weight: 700; font-style: normal; font-size: 16px;">บทที่ 2</span>
+         <h3 data-template-id="lesson-title-2" class="canva-text mt-4 font-bold" style="color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 19px;">การเขียนโปรแกรม</h3>
+         <p data-template-id="lesson-text-2" class="canva-text mt-3 leading-7" style="color: rgb(73, 99, 107); font-weight: 400; font-style: normal; font-size: 16px;">เข้าใจตัวแปร เงื่อนไข การวนซ้ำ และนำความรู้ไปสร้างโปรแกรมอย่างสร้างสรรค์</p>
+        </div>
+       </article>
+       <article data-template-id="lesson-card-3" class="hover-card canva-card overflow-hidden rounded-3xl shadow-sm" style="background: rgb(255, 255, 255);"><img data-template-id="lesson-image-3" class="canva-image h-48 w-full object-cover" src="https://images.pexels.com/photos/7948032/pexels-photo-7948032.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Close-up of colorful financial charts and a pencil on a wooden desk.">
+        <div class="p-6"><span data-template-id="lesson-tag-3" class="canva-tag inline-block rounded-full px-3 py-1 text-xs font-bold" style="background: rgb(255, 242, 204); color: rgb(145, 103, 0); font-weight: 700; font-style: normal; font-size: 16px;">บทที่ 3</span>
+         <h3 data-template-id="lesson-title-3" class="canva-text mt-4 font-bold" style="color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 19px;">ข้อมูลและการรู้เท่าทันดิจิทัล</h3>
+         <p data-template-id="lesson-text-3" class="canva-text mt-3 leading-7" style="color: rgb(73, 99, 107); font-weight: 400; font-style: normal; font-size: 16px;">เรียนรู้การรวบรวม วิเคราะห์ และนำเสนอข้อมูล พร้อมใช้สื่อออนไลน์อย่างมีวิจารณญาณ</p>
+        </div>
+       </article>
+      </div>
+     </section>
+     <section id="concepts" class="page-view" aria-labelledby="concepts-title">
+      <div class="grid gap-8 lg:grid-cols-2 lg:items-center">
+       <div>
+        <p data-template-id="concepts-kicker" class="canva-text text-sm font-bold uppercase tracking-[.15em]" style="color: rgb(242, 99, 61); font-weight: 700; font-style: normal; font-size: 16px;">Visual summary</p>
+        <h2 id="concepts-title" data-template-id="concepts-title-text" class="canva-text heading-font mt-1 font-bold" style="color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 24px;">คิดเชิงคำนวณใน 4 จังหวะ</h2>
+        <p data-template-id="concepts-description" class="canva-text mt-4 leading-8" style="color: rgb(73, 99, 107); font-weight: 400; font-style: normal; font-size: 17px;">เมื่อเจอปัญหาที่ยาก ลองใช้กระบวนการคิดเชิงคำนวณเพื่อเปลี่ยนเรื่องซับซ้อนให้เป็นขั้นตอนที่จัดการได้</p>
+        <div class="mt-7 grid grid-cols-2 gap-4">
+         <article data-template-id="concept-card-1" class="canva-card rounded-2xl p-5" style="background: rgb(231, 247, 242);">
+          <span class="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#007a78] font-bold text-white">1</span>
+          <h3 data-template-id="concept-title-1" class="canva-text font-bold" style="color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 19px;">แยกปัญหา</h3>
+          <p data-template-id="concept-text-1" class="canva-text mt-2 text-sm leading-6" style="color: rgb(73, 99, 107); font-weight: 400; font-style: normal; font-size: 16px;">แบ่งเรื่องใหญ่เป็นส่วนย่อย</p>
+         </article>
+         <article data-template-id="concept-card-2" class="canva-card rounded-2xl p-5" style="background: rgb(255, 240, 235);">
+          <span class="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#f2633d] font-bold text-white">2</span>
+          <h3 data-template-id="concept-title-2" class="canva-text font-bold" style="color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 19px;">หารูปแบบ</h3>
+          <p data-template-id="concept-text-2" class="canva-text mt-2 text-sm leading-6" style="color: rgb(73, 99, 107); font-weight: 400; font-style: normal; font-size: 16px;">มองหาสิ่งที่เกิดซ้ำกัน</p>
+         </article>
+         <article data-template-id="concept-card-3" class="canva-card rounded-2xl p-5" style="background: rgb(255, 247, 220);">
+          <span class="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#ffc857] font-bold text-[#132a3a]">3</span>
+          <h3 data-template-id="concept-title-3" class="canva-text font-bold" style="color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 19px;">คิดเชิงนามธรรม</h3>
+          <p data-template-id="concept-text-3" class="canva-text mt-2 text-sm leading-6" style="color: rgb(73, 99, 107); font-weight: 400; font-style: normal; font-size: 16px;">เลือกเฉพาะข้อมูลสำคัญ</p>
+         </article>
+         <article data-template-id="concept-card-4" class="canva-card rounded-2xl p-5" style="background: rgb(233, 239, 242);">
+          <span class="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#132a3a] font-bold text-white">4</span>
+          <h3 data-template-id="concept-title-4" class="canva-text font-bold" style="color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 19px;">ออกแบบขั้นตอน</h3>
+          <p data-template-id="concept-text-4" class="canva-text mt-2 text-sm leading-6" style="color: rgb(73, 99, 107); font-weight: 400; font-style: normal; font-size: 16px;">เขียนวิธีแก้ปัญหาให้ชัดเจน</p>
+         </article>
+        </div>
+       </div>
+       <div class="relative">
+        <div class="absolute inset-4 rotate-3 rounded-[2rem] bg-[#ffc857]"></div><img data-template-id="infographic-image" class="canva-image relative h-[390px] w-full rounded-[2rem] object-cover shadow-xl" src="https://images.pexels.com/photos/7947844/pexels-photo-7947844.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" alt="Top view of vibrant charts and colored pencils on wooden surface.">
+       </div>
+      </div>
+     </section>
+     <section id="game" class="page-view" aria-labelledby="game-title">
+      <div class="grid gap-8 lg:grid-cols-[.8fr_1.2fr]">
+       <div>
+        <p data-template-id="game-kicker" class="canva-text text-sm font-bold uppercase tracking-[.15em]" style="color: rgb(242, 99, 61); font-weight: 700; font-style: normal; font-size: 16px;">Mini challenge</p>
+        <h2 id="game-title" data-template-id="game-title-text" class="canva-text heading-font mt-1 font-bold" style="color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 24px;">Code Quest: ภารกิจพิชิตแนวคิด</h2>
+        <p data-template-id="game-description" class="canva-text mt-4 leading-8" style="color: rgb(52, 81, 92); font-weight: 400; font-style: normal; font-size: 17px;">ทดสอบความเข้าใจของคุณด้วยคำถามสั้น ๆ เลือกคำตอบและเก็บคะแนนให้ครบ!</p><img data-template-id="game-image" class="canva-image mt-7 h-56 w-full rounded-3xl object-cover shadow-lg" src="https://images.pexels.com/photos/8364641/pexels-photo-8364641.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Children playing with colorful shapes in a classroom setting, fostering creativity and learning.">
+       </div>
+       <div data-template-id="game-panel" class="canva-panel rounded-[2rem] p-6 shadow-xl md:p-8" style="background: rgb(255, 255, 255);">
+        <div class="mb-7 flex items-center justify-between gap-3">
+         <p data-template-id="game-label" class="canva-text font-bold" style="color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 16px;">เกมทบทวนความรู้</p><span id="progress-indicator" class="rounded-full bg-[#e7f0ed] px-4 py-2 text-sm font-bold text-[#007a78]" aria-live="polite">1 / 3</span>
+        </div>
+        <div class="question-panel active" data-question="1">
+         <h3 data-template-id="question-1" class="canva-text mb-6 font-bold leading-snug" style="color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 19px;">ข้อใดเป็นตัวอย่างของการแยกปัญหา (Decomposition)</h3>
+         <div class="space-y-3"><button data-template-id="q1-option-a" class="answer-btn canva-button w-full rounded-xl p-4 text-left font-semibold" type="button" data-correct="false" style="color: rgb(52, 81, 92); font-weight: 600; font-style: normal; font-size: 16px;">จำคำตอบทั้งหมดโดยไม่วิเคราะห์</button> <button data-template-id="q1-option-b" class="answer-btn canva-button w-full rounded-xl p-4 text-left font-semibold" type="button" data-correct="true" style="color: rgb(52, 81, 92); font-weight: 600; font-style: normal; font-size: 16px;">แบ่งงานใหญ่เป็นงานย่อยที่ทำได้ทีละส่วน</button> <button data-template-id="q1-option-c" class="answer-btn canva-button w-full rounded-xl p-4 text-left font-semibold" type="button" data-correct="false" style="color: rgb(52, 81, 92); font-weight: 600; font-style: normal; font-size: 16px;">เลือกทำเฉพาะงานที่ง่ายที่สุด</button>
+         </div>
+        </div>
+        <div class="question-panel" data-question="2">
+         <h3 data-template-id="question-2" class="canva-text mb-6 font-bold leading-snug" style="color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 19px;">คำสั่งวนซ้ำเหมาะกับสถานการณ์ใดมากที่สุด</h3>
+         <div class="space-y-3"><button data-template-id="q2-option-a" class="answer-btn canva-button w-full rounded-xl p-4 text-left font-semibold" type="button" data-correct="true" style="color: rgb(52, 81, 92); font-weight: 600; font-style: normal; font-size: 16px;">สั่งให้ตัวละครเดินหน้า 10 ก้าวทีละก้าว</button> <button data-template-id="q2-option-b" class="answer-btn canva-button w-full rounded-xl p-4 text-left font-semibold" type="button" data-correct="false" style="color: rgb(52, 81, 92); font-weight: 600; font-style: normal; font-size: 16px;">เลือกสีพื้นหลังเพียงครั้งเดียว</button> <button data-template-id="q2-option-c" class="answer-btn canva-button w-full rounded-xl p-4 text-left font-semibold" type="button" data-correct="false" style="color: rgb(52, 81, 92); font-weight: 600; font-style: normal; font-size: 16px;">ปิดโปรแกรมทันทีเมื่อเริ่มต้น</button>
+         </div>
+        </div>
+        <div class="question-panel" data-question="3">
+         <h3 data-template-id="question-3" class="canva-text mb-6 font-bold leading-snug" style="color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 19px;">ข้อใดคือพฤติกรรมของพลเมืองดิจิทัลที่ดี</h3>
+         <div class="space-y-3"><button data-template-id="q3-option-a" class="answer-btn canva-button w-full rounded-xl p-4 text-left font-semibold" type="button" data-correct="false" style="color: rgb(52, 81, 92); font-weight: 600; font-style: normal; font-size: 16px;">แชร์ข้อมูลส่วนตัวของเพื่อนโดยไม่ขออนุญาต</button> <button data-template-id="q3-option-b" class="answer-btn canva-button w-full rounded-xl p-4 text-left font-semibold" type="button" data-correct="false" style="color: rgb(52, 81, 92); font-weight: 600; font-style: normal; font-size: 16px;">เชื่อทุกข้อความที่พบในสื่อออนไลน์</button> <button data-template-id="q3-option-c" class="answer-btn canva-button w-full rounded-xl p-4 text-left font-semibold" type="button" data-correct="true" style="color: rgb(52, 81, 92); font-weight: 600; font-style: normal; font-size: 16px;">ตรวจสอบแหล่งที่มาก่อนส่งต่อข้อมูล</button>
+         </div>
+        </div>
+        <div id="game-result" class="question-panel text-center">
+         <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-[#ffc857] text-[#132a3a]">
+          <i data-lucide="award" width="34" height="34"></i>
+         </div>
+         <h3 data-template-id="game-finish-title" class="canva-text font-bold" style="color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 19px;">ภารกิจเสร็จสมบูรณ์!</h3>
+         <p id="score-output" class="mt-3 text-lg font-bold text-[#007a78]" aria-live="polite"></p><button data-template-id="restart-game" class="canva-button mt-6 rounded-full px-6 py-3 font-bold" type="button" style="background: rgb(0, 122, 120); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">เล่นอีกครั้ง</button>
+        </div>
+        <div id="game-feedback" class="mt-6 hidden rounded-xl px-4 py-3 text-sm font-semibold" role="status" aria-live="polite"></div><button id="next-question" data-template-id="next-question" class="canva-button mt-5 hidden rounded-full px-5 py-3 font-bold" type="button" style="background: rgb(0, 122, 120); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">ข้อต่อไป</button>
+       </div>
+      </div>
+     </section>
+     <section id="guide" class="page-view" aria-labelledby="guide-title">
+      <div class="text-center">
+       <p data-template-id="guide-kicker" class="canva-text text-sm font-bold uppercase tracking-[.15em]" style="color: rgb(0, 122, 120); font-weight: 700; font-style: normal; font-size: 16px;">How to use</p>
+       <h2 id="guide-title" data-template-id="guide-title-text" class="canva-text heading-font mt-1 font-bold" style="color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 24px;">คู่มือใช้งานแบบง่าย ๆ</h2>
+      </div>
+      <div class="mt-9 grid gap-5 md:grid-cols-3">
+       <article data-template-id="guide-card-1" class="hover-card canva-card rounded-3xl p-7" style="background: rgb(255, 255, 255);">
+        <span class="text-4xl font-bold text-[#007a78]">01</span>
+        <h3 data-template-id="guide-heading-1" class="canva-text mt-5 font-bold" style="color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 19px;">เลือกบทเรียน</h3>
+        <p data-template-id="guide-text-1" class="canva-text mt-3 leading-7" style="color: rgb(73, 99, 107); font-weight: 400; font-style: normal; font-size: 16px;">เริ่มจากหัวข้อที่สนใจ หรือเรียนตามลำดับบทเรียนเพื่อสร้างพื้นฐานที่แข็งแรง</p>
+       </article>
+       <article data-template-id="guide-card-2" class="hover-card canva-card rounded-3xl p-7" style="background: rgb(255, 255, 255);">
+        <span class="text-4xl font-bold text-[#f2633d]">02</span>
+        <h3 data-template-id="guide-heading-2" class="canva-text mt-5 font-bold" style="color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 19px;">อ่านและทดลอง</h3>
+        <p data-template-id="guide-text-2" class="canva-text mt-3 leading-7" style="color: rgb(73, 99, 107); font-weight: 400; font-style: normal; font-size: 16px;">ใช้สรุปแนวคิดช่วยทำความเข้าใจ แล้วลงมือคิดตามตัวอย่างในบทเรียน</p>
+       </article>
+       <article data-template-id="guide-card-3" class="hover-card canva-card rounded-3xl p-7" style="background: rgb(255, 255, 255);">
+        <span class="text-4xl font-bold text-[#c78c00]">03</span>
+        <h3 data-template-id="guide-heading-3" class="canva-text mt-5 font-bold" style="color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 19px;">เล่นเกมทบทวน</h3>
+        <p data-template-id="guide-text-3" class="canva-text mt-3 leading-7" style="color: rgb(73, 99, 107); font-weight: 400; font-style: normal; font-size: 16px;">ทดสอบความเข้าใจของตนเองผ่านเกมสั้น ๆ และย้อนกลับไปทบทวนหัวข้อที่ยังไม่มั่นใจ</p>
+       </article>
+      </div>
+     </section>
+     <section id="spatial" class="page-view" aria-labelledby="spatial-title">
+      <div data-template-id="spatial-panel" class="canva-panel grid overflow-hidden rounded-[2rem] bg-[#132a3a] p-7 md:grid-cols-2 md:items-center md:gap-10 md:p-11" style="background: rgb(19, 42, 58);">
+       <div>
+        <p data-template-id="spatial-kicker" class="canva-text text-sm font-bold uppercase tracking-[.15em]" style="color: rgb(255, 200, 87); font-weight: 700; font-style: normal; font-size: 16px;">Virtual learning space</p>
+        <h2 id="spatial-title" data-template-id="spatial-title-text" class="canva-text heading-font mt-2 font-bold" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 24px;">ก้าวเข้าสู่ห้องเรียน Spatial</h2>
+        <p data-template-id="spatial-description" class="canva-text mt-5 leading-8" style="color: rgb(215, 233, 230); font-weight: 400; font-style: normal; font-size: 17px;">เปิดประสบการณ์การเรียนรู้ในพื้นที่เสมือนจริง สำรวจ สื่อสาร และทำกิจกรรมร่วมกับเพื่อนในบรรยากาศใหม่</p><a data-template-id="spatial-link" class="canva-button mt-7 inline-flex items-center gap-2 rounded-full px-6 py-3 font-bold no-underline transition hover:-translate-y-1" href="https://www.spatial.io/" target="_blank" rel="noopener noreferrer" style="background: rgb(255, 200, 87); color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 16px;">เข้าสู่ Virtual Space</a>
+       </div><img data-template-id="spatial-image" class="canva-image mt-7 h-64 w-full rounded-3xl object-cover md:mt-0 md:h-80" src="https://images.pexels.com/photos/7046715/pexels-photo-7046715.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" alt="A young boy exploring virtual reality with a VR headset in a studio setting.">
+      </div>
+     </section>
+     <section id="about" class="page-view" aria-labelledby="about-title">
+      <div class="mx-auto max-w-3xl text-center">
+       <p data-template-id="about-kicker" class="canva-text text-sm font-bold uppercase tracking-[.15em]" style="color: rgb(242, 99, 61); font-weight: 700; font-style: normal; font-size: 16px;">The creators</p>
+       <h2 id="about-title" data-template-id="about-title-text" class="canva-text heading-font mt-1 font-bold" style="color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 24px;">ผู้จัดทำ</h2>
+       <article data-template-id="about-card" class="canva-card mx-auto mt-8 rounded-3xl p-8" style="background: rgb(255, 255, 255);">
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#007a78] text-white">
+         <i data-lucide="graduation-cap" width="32" height="32"></i>
+        </div>
+        <h3 data-template-id="about-name" class="canva-text mt-5 font-bold" style="color: rgb(19, 42, 58); font-weight: 700; font-style: normal; font-size: 19px;">คณะผู้จัดทำสื่อการเรียนรู้วิทยาการคำนวณ</h3>
+        <p data-template-id="about-description" class="canva-text mt-3 leading-8" style="color: rgb(73, 99, 107); font-weight: 400; font-style: normal; font-size: 16px;">พัฒนาขึ้นเพื่อส่งเสริมการเรียนรู้วิทยาการคำนวณอย่างสนุก เข้าใจง่าย และนำไปใช้ได้จริง สำหรับนักเรียนระดับมัธยมศึกษาปีที่ 3 มหาวิทยาลัยทักษิณ</p>
+       </article>
+      </div>
+     </section>
+    </main>
+    <footer data-template-id="footer-section" class="canva-footer w-full px-5 py-6 md:px-8" style="background: rgb(19, 42, 58);">
+     <p data-template-id="footer-text" class="canva-text text-center text-sm" style="color: rgb(215, 233, 230); font-weight: 400; font-style: normal; font-size: 16px;">© มหาวิทยาลัยทักษิณ • สื่อการเรียนรู้วิทยาการคำนวณ ม.3</p>
+    </footer>
+   </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+
+      const pageTitles = {
+        overview: "ภาพรวมการเรียนรู้",
+        lessons: "บทเรียน",
+        concepts: "แนวคิดสำคัญ",
+        game: "เกมทบทวน",
+        guide: "คู่มือใช้งาน",
+        spatial: "ห้องเรียน Spatial",
+        about: "ผู้จัดทำ"
+      };
+
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("sidebar-backdrop");
+      const heading = document.getElementById("page-heading");
+
+      function closeSidebar() {
+        sidebar.classList.remove("open");
+        backdrop.classList.remove("open");
+      }
+
+      function showPage(pageId) {
+        document.querySelectorAll(".page-view").forEach(page => page.classList.remove("active"));
+        document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
+        document.getElementById(pageId).classList.add("active");
+        document.querySelector('.nav-item[data-page="' + pageId + '"]').classList.add("active");
+        heading.textContent = pageTitles[pageId];
+        closeSidebar();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.querySelectorAll("[data-page]").forEach(button => {
+        button.addEventListener("click", () => showPage(button.dataset.page));
+      });
+
+      document.querySelectorAll("[data-go-page]").forEach(button => {
+        button.addEventListener("click", () => showPage(button.dataset.goPage));
+      });
+
+      document.getElementById("open-sidebar").addEventListener("click", () => {
+        sidebar.classList.add("open");
+        backdrop.classList.add("open");
+      });
+
+      document.getElementById("close-sidebar").addEventListener("click", closeSidebar);
+      backdrop.addEventListener("click", closeSidebar);
+
+      let currentQuestion = 1;
+      let score = 0;
+      let answered = false;
+      const panels = document.querySelectorAll(".question-panel[data-question]");
+      const nextButton = document.getElementById("next-question");
+      const feedback = document.getElementById("game-feedback");
+      const progress = document.getElementById("progress-indicator");
+      const resultPanel = document.getElementById("game-result");
+      const scoreOutput = document.getElementById("score-output");
+
+      function showQuestion(number) {
+        panels.forEach(panel => panel.classList.remove("active"));
+        document.querySelector('[data-question="' + number + '"]').classList.add("active");
+        progress.textContent = number + " / 3";
+        feedback.classList.add("hidden");
+        nextButton.classList.add("hidden");
+        answered = false;
+      }
+
+      document.querySelectorAll(".answer-btn").forEach(button => {
+        button.addEventListener("click", () => {
+          if (answered) return;
+          answered = true;
+          const correct = button.dataset.correct === "true";
+          const activePanel = document.querySelector('[data-question="' + currentQuestion + '"]');
+
+          activePanel.querySelectorAll(".answer-btn").forEach(option => {
+            option.disabled = true;
+            if (option.dataset.correct === "true") option.classList.add("correct");
+          });
+
+          if (correct) {
+            score += 1;
+            feedback.textContent = "เยี่ยมมาก! คำตอบของคุณถูกต้อง";
+            feedback.className = "mt-6 rounded-xl bg-[#def7e9] px-4 py-3 text-sm font-semibold text-[#0d623f]";
+          } else {
+            button.classList.add("incorrect");
+            feedback.textContent = "ลองทบทวนอีกนิด คำตอบที่ถูกต้องถูกไฮไลต์ไว้แล้ว";
+            feedback.className = "mt-6 rounded-xl bg-[#ffe7e2] px-4 py-3 text-sm font-semibold text-[#9d2924]";
+          }
+          nextButton.classList.remove("hidden");
+        });
+      });
+
+      nextButton.addEventListener("click", () => {
+        if (currentQuestion < 3) {
+          currentQuestion += 1;
+          showQuestion(currentQuestion);
+          return;
+        }
+        panels.forEach(panel => panel.classList.remove("active"));
+        resultPanel.classList.add("active");
+        progress.textContent = "เสร็จสิ้น";
+        feedback.classList.add("hidden");
+        nextButton.classList.add("hidden");
+        scoreOutput.textContent = "คุณได้ " + score + " จาก 3 คะแนน";
+      });
+
+      document.querySelector('[data-template-id="restart-game"]').addEventListener("click", () => {
+        score = 0;
+        currentQuestion = 1;
+        resultPanel.classList.remove("active");
+        document.querySelectorAll(".answer-btn").forEach(button => {
+          button.disabled = false;
+          button.classList.remove("correct", "incorrect");
+        });
+        showQuestion(1);
+      });
+    });
+  </script>
+ 
+</body></html>
