@@ -144,7 +144,95 @@
       .sidebar.open { transform: translateX(0); }
       .sidebar-backdrop { display: none; }
       .sidebar-backdrop.open { display: block; }
-      .main-area { margin-left: 0 !important; }
+      .main-area { 
+        margin-left: 0 !important;
+        min-height: 100vh;
+        min-height: 100dvh;
+      }
+    }
+
+    /* ===== Sticky/Fixed Footer Layout Fix ===== */
+    .main-area {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    main.w-full {
+      flex: 1 0 auto;
+    }
+
+    /* ===== Dark Theme Styles ===== */
+    body.dark-theme {
+      background-color: #0b131e !important;
+      color: #e2e8f0 !important;
+    }
+
+    body.dark-theme header.sticky {
+      background-color: rgba(15, 23, 42, 0.94) !important;
+      border-color: #1e293b !important;
+    }
+
+    body.dark-theme #page-heading,
+    body.dark-theme .canva-text[style*="rgb(19, 42, 58)"] {
+      color: #f8fafc !important;
+    }
+
+    body.dark-theme .canva-text[style*="rgb(52, 81, 92)"],
+    body.dark-theme .canva-text[style*="rgb(73, 99, 107)"] {
+      color: #94a3b8 !important;
+    }
+
+    body.dark-theme .canva-banner.grid-pattern {
+      background-color: #111c2a !important;
+      border: 1px solid #1e293b;
+    }
+
+    body.dark-theme .canva-card,
+    body.dark-theme .canva-panel {
+      background-color: #111c2a !important;
+      border: 1px solid #1e293b;
+    }
+
+    body.dark-theme .answer-btn {
+      background-color: #152232 !important;
+      border-color: #27384c !important;
+      color: #cbd5e1 !important;
+    }
+
+    body.dark-theme .answer-btn:hover:not(:disabled) {
+      background-color: #1e3046 !important;
+      border-color: #007a78 !important;
+    }
+
+    body.dark-theme #theme-toggle,
+    body.dark-theme .theme-sparkle-icon {
+      background-color: #1e293b !important;
+      color: #ffc857 !important;
+    }
+
+    body.dark-theme .canva-card[style*="rgb(231, 247, 242)"] {
+      background-color: #092625 !important;
+    }
+    body.dark-theme .canva-card[style*="rgb(255, 240, 235)"] {
+      background-color: #2a1614 !important;
+    }
+    body.dark-theme .canva-card[style*="rgb(255, 247, 220)"] {
+      background-color: #2c2512 !important;
+    }
+    body.dark-theme .canva-card[style*="rgb(233, 239, 242)"] {
+      background-color: #132233 !important;
+    }
+
+    body.dark-theme .canva-button[style*="rgb(247, 245, 238)"] {
+      background-color: #152232 !important;
+      color: #2dd4bf !important;
+      border-color: #007a78 !important;
+    }
+
+    body.dark-theme .canva-footer {
+      background-color: #070d15 !important;
+      border-top: 1px solid #1e293b;
     }
 
     /* ===== Phone (≤ 480px): Compact layout ===== */
@@ -347,16 +435,21 @@
     </div>
    </aside>
    <div id="sidebar-backdrop" class="sidebar-backdrop fixed inset-0 z-40 bg-[#132a3a]/45"></div>
-   <div class="main-area min-w-0 flex-1 md:ml-0">
+   <div class="main-area min-w-0 flex-1 flex flex-col min-h-screen md:ml-0">
     <header class="sticky top-0 z-30 flex items-center justify-between border-b border-[#d7e5e0] bg-[#f7f5ee]/95 px-5 py-4 backdrop-blur md:px-8"><button id="open-sidebar" type="button" class="rounded-xl bg-[#132a3a] p-2.5 text-white md:hidden" aria-label="เปิดเมนู"> <i data-lucide="menu" width="21" height="21"></i> </button>
      <div>
       <p data-template-id="topbar-kicker" class="canva-text text-xs font-bold uppercase tracking-[.15em]" style="color: rgb(0, 122, 120); font-weight: 700; font-style: normal; font-size: 16px;">TSU Learning Space</p>
       <h1 id="page-heading" class="heading-font text-xl font-bold text-[#132a3a]">ภาพรวมการเรียนรู้</h1>
      </div>
-     <div class="flex h-10 w-10 items-center justify-center rounded-full bg-[#dff5ed] text-[#007a78]"><i data-lucide="sparkles" width="19" height="19"></i>
+     <div class="flex items-center gap-2">
+      <button id="theme-toggle" type="button" class="flex h-10 w-10 items-center justify-center rounded-full bg-[#dff5ed] text-[#007a78] transition hover:scale-105" title="เปลี่ยนธีม (สว่าง/มืด)" aria-label="เปลี่ยนธีม">
+       <i data-lucide="moon" width="19" height="19" id="theme-icon"></i>
+      </button>
+      <div class="flex h-10 w-10 items-center justify-center rounded-full bg-[#dff5ed] text-[#007a78] theme-sparkle-icon"><i data-lucide="sparkles" width="19" height="19"></i>
+      </div>
      </div>
     </header>
-    <main class="w-full px-5 py-7 md:px-8 md:py-9">
+    <main class="w-full flex-1 px-5 py-7 md:px-8 md:py-9">
      <section id="overview" class="page-view active" aria-labelledby="overview-title">
       <div data-template-id="overview-hero" class="canva-banner grid-pattern relative overflow-hidden rounded-[2rem] p-7 md:grid md:grid-cols-[1.15fr_.85fr] md:gap-8 md:p-10" style="background: rgb(247, 245, 238);">
        <div class="relative z-10">
@@ -552,6 +645,35 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+      // Theme Toggle Switcher
+      const themeToggleBtn = document.getElementById("theme-toggle");
+      const themeIcon = document.getElementById("theme-icon");
+
+      function applyTheme(isDark) {
+        if (isDark) {
+          document.body.classList.add("dark-theme");
+          if (themeIcon) themeIcon.setAttribute("data-lucide", "sun");
+        } else {
+          document.body.classList.remove("dark-theme");
+          if (themeIcon) themeIcon.setAttribute("data-lucide", "moon");
+        }
+        if (window.lucide) lucide.createIcons();
+      }
+
+      const savedTheme = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      let isDarkMode = savedTheme ? savedTheme === "dark" : prefersDark;
+
+      applyTheme(isDarkMode);
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener("click", () => {
+          isDarkMode = !isDarkMode;
+          localStorage.setItem("theme", isDarkMode ? "dark" : "light");
+          applyTheme(isDarkMode);
+        });
+      }
+
       lucide.createIcons();
 
       const pageTitles = {
